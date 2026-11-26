@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kigali Convention Centre — website
 
-## Getting Started
+Editorial, hospitality-grade website for Kigali Convention Centre (KCC), Rwanda.
 
-First, run the development server:
+**Stack:** Next.js 16 (App Router, Turbopack, Cache Components) · TypeScript · Tailwind CSS 4 · Framer Motion · Lucide · `next/image`.
+
+## Run
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+> If `next build` fails with a missing SWC binary on Windows, run `npm i --no-save @next/swc-win32-x64-msvc@16.4.6`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Path | Purpose |
+| --- | --- |
+| `content/` | All editorial content and facts (CMS-ready, typed). `site.ts`, `venues.ts`, `events.ts`, `editorial.ts`, `hospitality.ts`, `media.ts` (image register). |
+| `lib/content.ts` | Async data accessors — swap these for CMS queries without touching pages. |
+| `lib/types.ts` | Content model types (each fact carries a verification level and source). |
+| `app/` | Routes: home, about, venues (+ `[slug]`), host-an-event, events, hospitality, visit, gallery, news (+ fact-sheet), contact, credits, sitemap, robots, `api/inquiry`. |
+| `components/` | UI primitives, decor (dome, imigongo, basket motifs), sections, forms, gallery. |
+| `public/assets/` | Openly licensed photographs (see `content/media.ts` and `/credits`). |
+| `docs/RESEARCH.md` | Research document: sources, verified facts, conflicts, items requiring confirmation, image gaps. |
 
-## Learn More
+## Configuration required before launch
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Variable / item | Effect |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Canonical URLs, sitemap, Open Graph. Defaults to `https://kcc.example`. |
+| `INQUIRY_WEBHOOK_URL` | Receives event inquiries and contact messages as JSON (`POST`). Without it, forms show an honest "not sent" state with a copy-to-clipboard summary. |
+| `content/site.ts → contact` | Official phone numbers and emails per department are `null` until verified by KCC. |
+| Photography | Interior venue photos, floor plans, guest rooms and leisure are labelled placeholders — see `docs/RESEARCH.md`. |
+| Capacities marked *reported* | Confirm with the KCC events team, then set `status: "verified"`. |
